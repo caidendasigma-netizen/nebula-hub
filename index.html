@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nebula Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0e14;
+  --card: #121826;
+  --accent: #7c7cff;
+  --accent2: #00ffd1;
+  --text: #e6e8ee;
+  --muted: #9aa3b2;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: radial-gradient(1200px 600px at 10% -10%, #1b1f3a, transparent), var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(10px);
+  background: linear-gradient(180deg, rgba(11,14,20,.85), rgba(11,14,20,.6));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.nav {
+  max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { font-weight: 800; letter-spacing: .5px; }
+.brand span { color: var(--accent2); }
+.nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-weight: 500; }
+.nav a:hover { color: var(--text); }
+
+/* Hero */
+.hero {
+  min-height: 85vh;
+  display: grid; place-items: center;
+  padding: 80px 20px 40px;
+}
+.hero-inner { max-width: 900px; text-align: center; }
+.hero h1 { font-size: clamp(36px, 6vw, 64px); margin: 0 0 10px; }
+.hero p { color: var(--muted); font-size: 18px; margin: 0 0 26px; }
+.cta {
+  display: inline-flex; gap: 12px;
+}
+.btn {
+  padding: 14px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, rgba(124,124,255,.25), rgba(124,124,255,.1));
+  color: var(--text); cursor: pointer; font-weight: 600;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn.secondary { background: rgba(255,255,255,.06); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+
+/* Sections */
+section { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+.section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.section-title h2 { margin: 0; font-size: 28px; }
+.section-title span { color: var(--muted); }
+
+/* Cards grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px; padding: 18px; position: relative; overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card::after {
+  content: ""; position: absolute; inset: -1px;
+  background: radial-gradient(300px 120px at var(--mx,50%) var(--my,0%), rgba(124,124,255,.25), transparent 60%);
+  opacity: .0; transition: opacity .25s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 30px 80px rgba(0,0,0,.45); border-color: rgba(124,124,255,.6); }
+.card:hover::after { opacity: .8; }
+.card h3 { margin: 6px 0 8px; }
+.card p { color: var(--muted); margin: 0 0 14px; }
+.card .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(0,255,209,.12); color: var(--accent2); font-weight: 600; font-size: 12px; }
+
+/* Search panel */
+.search-wrap { background: var(--card); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 18px; }
+.search-row { display: flex; gap: 10px; }
+.search-row input { flex: 1; padding: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: #0e1320; color: var(--text); }
+.search-row button { white-space: nowrap; }
+.results { margin-top: 14px; }
+.result { padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,.12); }
+
+/* Footer */
+footer { padding: 30px 20px; color: var(--muted); text-align: center; border-top: 1px solid rgba(255,255,255,.06); }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(20px); }
+.reveal.show { opacity: 1; transform: translateY(0); transition: all .6s ease; }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">Nebula<span>Hub</span></div>
+    <div>
+      <a href="#discover">Discover</a>
+      <a href="#search">Search</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner reveal">
+    <h1>Explore. Play. Discover.</h1>
+    <p>An interactive, scrollable hub with smooth animations and a clean, modern UI.</p>
+    <div class="cta">
+      <a class="btn" href="#search">Start Searching</a>
+      <a class="btn secondary" href="#gallery">View UI Gallery</a>
+    </div>
+  </div>
+</div>
+
+<section id="discover">
+  <div class="section-title"><h2>Discover</h2><span>Interactive cards</span></div>
+  <div class="grid">
+    <div class="card reveal"><span class="pill">UI</span><h3>Glass Cards</h3><p>Hover-responsive cards with light gradients and depth.</p></div>
+    <div class="card reveal"><span class="pill">Motion</span><h3>Smooth Motion</h3><p>Scroll-based reveals and hover lift effects.</p></div>
+    <div class="card reveal"><span class="pill">Layout</span><h3>Responsive Grid</h3><p>Adapts cleanly across screen sizes.</p></div>
+  </div>
+</section>
+
+<section id="search">
+  <div class="section-title"><h2>Search</h2><span>In-page results</span></div>
+  <div class="search-wrap reveal">
+    <div class="search-row">
+      <input id="q" placeholder="Search DuckDuckGo (stays here)" />
+      <button class="btn" onclick="ddg()">Search</button>
+    </div>
+    <div id="results" class="results"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-title"><h2>UI Gallery</h2><span>Scroll to explore</span></div>
+  <div class="grid">
+    <div class="card reveal"><h3>Hero Layout</h3><p>Large typography and centered CTAs.</p></div>
+    <div class="card reveal"><h3>Sticky Nav</h3><p>Blurred header with subtle borders.</p></div>
+    <div class="card reveal"><h3>Search Panel</h3><p>Modern inputs with instant feedback.</p></div>
+    <div class="card reveal"><h3>Hover Lighting</h3><p>Mouse-follow glow using CSS variables.</p></div>
+  </div>
+</section>
+
+<footer>
+  NebulaHub — built as a single-file interactive UI
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+},{ threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Card glow follows mouse
+for (const c of document.querySelectorAll('.card')) {
+  c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
+    c.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
+  });
+}
+
+// DuckDuckGo Instant Answer search
+function ddg(){
+  const q = document.getElementById('q').value;
+  const out = document.getElementById('results');
+  out.innerHTML = 'Searching…';
+  fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(q)}&format=json&no_redirect=1&no_html=1`)
+    .then(r=>r.json()).then(d=>{
+      out.innerHTML='';
+      if (d.AbstractText) out.innerHTML += `<div class="result">${d.AbstractText}</div>`;
+      (d.RelatedTopics||[]).slice(0,6).forEach(i=>{ if(i.Text) out.innerHTML += `<div class="result">${i.Text}</div>`; });
+    }).catch(()=> out.innerHTML='Error loading results');
+}
+</script>
+</body>
+</html>
